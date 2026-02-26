@@ -1,0 +1,8 @@
+app-root {
+	display: block;
+	min-height: 100vh;
+}
+
+.container {
+	max-width: 1140px;
+}

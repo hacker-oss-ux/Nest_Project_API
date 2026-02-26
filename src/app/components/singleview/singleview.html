@@ -1,0 +1,48 @@
+@if (product$ | async; as product) {
+  <section class="product-detail-hero text-white">
+    <div class="container py-5">
+      <a routerLink="/product" class="btn btn-outline-light btn-sm mb-4">← Back to Products</a>
+      <h1 class="display-6 fw-bold">{{ product.title }}</h1>
+      <p class="lead text-white-50">{{ product.description }}</p>
+    </div>
+  </section>
+
+  <section class="container my-5">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-6">
+        <div class="image-panel shadow-sm">
+          <img [src]="product.thumbnail" [alt]="product.title">
+        </div>
+        <div class="d-flex flex-wrap gap-3 mt-3">
+          @for (image of product.images; track image) {
+            <img [src]="image" [alt]="product.title" class="thumb">
+          }
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="detail-card">
+          <p class="text-uppercase text-muted small mb-2">{{ product.category }}</p>
+          <h2 class="fw-bold mb-3">{{ product.title }}</h2>
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="rating">★ {{ product.rating.toFixed(1) }}</span>
+            <span class="text-muted">In stock: {{ product.stock }}</span>
+          </div>
+          <div class="price-block mb-3">
+            <span class="price">{{ product.price | currency:'USD' }}</span>
+            <span class="badge text-bg-success">{{ product.discountPercentage }}% OFF</span>
+          </div>
+          <p class="text-muted">Brand: {{ product.brand || 'Premium Selection' }}</p>
+          <a routerLink="/contactus" class="btn btn-primary btn-lg mt-3">Request Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="container my-5">
+    <div class="placeholder-wave">
+      <div class="placeholder col-12 mb-3"></div>
+      <div class="placeholder col-10"></div>
+    </div>
+  </section>
+}

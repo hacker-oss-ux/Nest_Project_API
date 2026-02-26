@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+	font-family: 'Inter', sans-serif;
+}
+
+body {
+	background-color: #f5f7fb;
+	color: #0f172a;
+}
+
+.btn-primary {
+	background-color: #1d4ed8;
+	border-color: #1d4ed8;
+}
+
+.btn-outline-light:hover {
+	color: #0f172a;
+}
+
+.badge.text-bg-primary {
+	background-color: #1d4ed8 !important;
+}
+
+.navbar {
+	box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.card {
+	border-radius: 16px;
+}
